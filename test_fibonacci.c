@@ -1,27 +1,13 @@
 #include <stdio.h>
-#include "function_fibonacci.c"
+#include <assert.h>
 
-int main() {
-    int erros = 0;
+int fibonacci(int n);
 
-    
-    if (calcular_fibonacci(0) != 0) erros++;
-    if (calcular_fibonacci(1) != 1) erros++;
-    if (calcular_fibonacci(2) != 1) erros++;
-    if (calcular_fibonacci(5) != 5) erros++;
-    if (calcular_fibonacci(6) != 8) erros++;
-
-    if (erros == 0) 
-    {
-        printf("Todos os testes de Fibonacci: PASSOU\n");
-    } 
-    else 
-    {
-        printf("Erro nos testes: %d falha(s)\n", erros);
-    }
-
-    
-    printf("Criado por Leonardo Torres");
-
-    return 0;
+void test(void) 
+{
+    assert(fibonacci(0) == 0);
+    assert(fibonacci(1) == 1);
+    assert(fibonacci(6) == 8);
+    assert(fibonacci(9) == 34);
+    printf("Todos os testes passaram com sucesso!\n");
 }
