@@ -2,18 +2,22 @@ name: C/C++ CI
 
 on:
   push:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
   pull_request:
-    branches: [ "main" ]
+    branches: [ "main", "master" ]
 
 jobs:
   build:
-
     runs-on: ubuntu-latest
 
     steps:
     - uses: actions/checkout@v4
-    - name: compile
-      run: gcc test_fibonacci.c -o test_fibonacci
-    - name: execute
-      run: ./test_fibonacci
+
+    - name: Compile code
+      run: gcc function.c test.c fibonacci.c -o programa
+
+    - name: Run program with argument
+      run: ./programa 9
+
+    - name: mostrar o conteúdo do arquivo criado
+      run: cat fibonacci.txt
