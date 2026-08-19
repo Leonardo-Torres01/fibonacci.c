@@ -1,21 +1,14 @@
-#include <stdio.h>
-
-int calcular_fibonacci(int n) 
+int fibonacci(int n) 
 {
-    if (n == 0) return 0;
+    if (n <= 0) return 0;
     if (n == 1) return 1;
 
-    int anterior = 0;
-    int atual = 1;
-    int proximo = 0;
-
-    
+    int a = 0, b = 1, temp;
     for (int i = 2; i <= n; i++) 
     {
-        proximo = anterior + atual;
-        anterior = atual;
-        atual = proximo;
+        temp = a + b;
+        a = b;
+        b = temp;
     }
-
-    return atual;
+    return b;
 }
